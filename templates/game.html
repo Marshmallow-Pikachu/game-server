@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Game {{ room_code }}</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}"
+        />
+    </head>
+    <body>
+        <main class="page">
+            <section class="header">
+                <h1>Game <span id="roomCode">{{ room_code }}</span></h1>
+                <p>Shared room board</p>
+            </section>
+
+            <section class="toolbar">
+                <div class="pill">
+                    Role: <span id="assignmentLabel">-</span>
+                </div>
+                <div class="pill">View: <span id="modeLabel">-</span></div>
+                <div class="pill">Turn: <span id="turn">-</span></div>
+                <div class="pill">Phase: <span id="phaseLabel">-</span></div>
+            </section>
+
+            <section class="panel stack">
+                <p id="statusBanner" class="muted-text">Connecting...</p>
+                <p id="actionError" class="error-text"></p>
+            </section>
+
+            <section class="grid-two game-layout">
+                <section id="cluePanel" class="panel stack hidden">
+                    <h2>Give clue</h2>
+                    <label class="field">
+                        <span>Clue word</span>
+                        <input
+                            id="clueWordInput"
+                            type="text"
+                            placeholder="single word"
+                        />
+                    </label>
+                    <label class="field">
+                        <span>Clue number</span>
+                        <input
+                            id="clueNumberInput"
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder="2"
+                        />
+                    </label>
+                    <button id="submitClueBtn" class="action-btn" type="button">
+                        Submit clue
+                    </button>
+                </section>
+
+                <section id="guessPanel" class="panel stack hidden">
+                    <h2>Guessing</h2>
+                    <p id="clueDisplay" class="muted-text">-</p>
+                    <p id="guessCount" class="muted-text">0 / 0</p>
+                    <button id="endTurnBtn" class="action-btn" type="button">
+                        End turn
+                    </button>
+                </section>
+            </section>
+
+            <section class="board-wrap">
+                <section class="board" id="board"></section>
+            </section>
+        </main>
+
+        <script>
+            window.ROOM_CODE = "{{ room_code }}";
+        </script>
+        <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+        <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Room {{ room_code }}</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}"
+        />
+    </head>
+    <body>
+        <main class="page">
+            <section class="header">
+                <h1>Room <span id="roomCode">{{ room_code }}</span></h1>
+                <p>Lobby and team setup</p>
+            </section>
+
+            <section class="toolbar">
+                <div class="pill">Status: <span id="roomStatus">-</span></div>
+                <div class="pill">Host: <span id="hostName">-</span></div>
+            </section>
+
+            <section class="grid-two">
+                <section class="panel stack">
+                    <div class="row-between">
+                        <h2>Players</h2>
+                        <button
+                            id="shuffleTeamsBtn"
+                            class="action-btn"
+                            type="button"
+                        >
+                            Shuffle teams
+                        </button>
+                    </div>
+                    <div id="playerList" class="list"></div>
+                </section>
+
+                <section class="panel stack">
+                    <h2>Start game</h2>
+                    <p class="muted-text">
+                        Assign 1 red spymaster, 1 blue spymaster, and at least 1
+                        player on each side.
+                    </p>
+                    <button id="startGameBtn" class="action-btn" type="button">
+                        Start game
+                    </button>
+                    <p id="roomMessage" class="muted-text"></p>
+                </section>
+            </section>
+        </main>
+
+        <script>
+            window.ROOM_CODE = "{{ room_code }}";
+        </script>
+        <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+        <script src="{{ url_for('static', filename='js/room.js') }}"></script>
+    </body>
+</html>

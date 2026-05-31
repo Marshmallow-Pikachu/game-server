@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Codenames Local</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}"
+        />
+    </head>
+    <body>
+        <main class="page page-narrow">
+            <section class="hero">
+                <h1>Codenames Local</h1>
+                <p>Create a room or join one from your hotspot.</p>
+            </section>
+
+            <section class="panel stack">
+                <label class="field">
+                    <span>Your name</span>
+                    <input
+                        id="nameInput"
+                        type="text"
+                        placeholder="e.g. Jared"
+                    />
+                </label>
+
+                <div class="grid-two">
+                    <section class="panel stack">
+                        <h2>Create room</h2>
+                        <button
+                            id="createRoomBtn"
+                            class="action-btn"
+                            type="button"
+                        >
+                            Create
+                        </button>
+                    </section>
+
+                    <section class="panel stack">
+                        <h2>Join room</h2>
+                        <label class="field">
+                            <span>Room code</span>
+                            <input
+                                id="roomCodeInput"
+                                type="text"
+                                maxlength="4"
+                                placeholder="ABCD"
+                            />
+                        </label>
+                        <button
+                            id="joinRoomBtn"
+                            class="action-btn"
+                            type="button"
+                        >
+                            Join
+                        </button>
+                    </section>
+                </div>
+
+                <p id="landingError" class="error-text"></p>
+            </section>
+        </main>
+
+        <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+        <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+    </body>
+</html>
